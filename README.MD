@@ -76,8 +76,8 @@ Pré-requisitos: Python 3.10+ e Git instalados no ambiente.
 
 1. Clone o repositório:
    ```bash
-   git clone https://github.com/seu-usuario/inventario-labmaker-ifrn.git
-   cd inventario-labmaker-ifrn
+   git clone https://github.com/Jeny-ops/projeto_inventario.git
+   cd projeto_inventario
    ```
 
 2. Crie e ative o ambiente virtual:
