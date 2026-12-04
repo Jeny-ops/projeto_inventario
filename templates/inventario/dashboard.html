@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Controle de Estoque</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
-    {% load static %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 <body>
@@ -78,12 +77,21 @@
                     <p class="dashboard-descricao">Visão geral do sistema de controle de estoque.</p>
                 </div>
 
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
+
                 <div class="row g-4">
                     <div class="col-md-6 col-xl-3">
                         <div class="card shadow-sm rounded-4 h-100">
                             <div class="card-body">
                                 <h6 class="text-muted">Materiais Cadastrados</h6>
-                                <h2 class="fw-bold text-dark">--</h2>
+                                <h2 class="fw-bold text-dark">{{ total_materiais }}</h2>
                             </div>
                         </div>
                     </div>
@@ -91,7 +99,7 @@
                         <div class="card shadow-sm rounded-4 h-100">
                             <div class="card-body">
                                 <h6 class="text-muted">Entradas Registradas</h6>
-                                <h2 class="fw-bold text-dark">--</h2>
+                                <h2 class="fw-bold text-dark">{{ total_entradas }}</h2>
                             </div>
                         </div>
                     </div>
@@ -99,7 +107,7 @@
                         <div class="card shadow-sm rounded-4 h-100">
                             <div class="card-body">
                                 <h6 class="text-muted">Retiradas Registradas</h6>
-                                <h2 class="fw-bold text-dark">--</h2>
+                                <h2 class="fw-bold text-dark">{{ total_retiradas }}</h2>
                             </div>
                         </div>
                     </div>
@@ -107,7 +115,7 @@
                         <div class="card shadow-sm rounded-4 h-100">
                             <div class="card-body">
                                 <h6 class="text-muted">Estoque Crítico</h6>
-                                <h2 class="fw-bold text-dark">--</h2>
+                                <h2 class="fw-bold text-danger">{{ total_criticos }}</h2>
                             </div>
                         </div>
                     </div>
@@ -119,7 +127,7 @@
                             <div class="card-header bg-white fw-bold">Itens com Estoque Crítico</div>
                             <div class="card-body">
                                 <div class="table-responsive">
-                                    <table class="table table-hover">
+                                    <table class="table table-hover align-middle">
                                         <thead>
                                             <tr>
                                                 <th>Material</th>
@@ -128,9 +136,17 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <tr>
-                                                <td colspan="3" class="text-center text-muted py-4">Nenhum registro encontrado.</td>
-                                            </tr>
+                                            {% for item in materiais_criticos %}
+                                                <tr>
+                                                    <td>{{ item.nome }}</td>
+                                                    <td>{{ item.quantidade }}</td>
+                                                    <td><span class="badge bg-danger">Estoque baixo</span></td>
+                                                </tr>
+                                            {% empty %}
+                                                <tr>
+                                                    <td colspan="3" class="text-center text-muted py-4">Nenhum registro encontrado.</td>
+                                                </tr>
+                                            {% endfor %}
                                         </tbody>
                                     </table>
                                 </div>
@@ -143,7 +159,7 @@
                             <div class="card-header bg-white fw-bold">Últimas Movimentações Realizadas</div>
                             <div class="card-body">
                                 <div class="table-responsive">
-                                    <table class="table table-hover">
+                                    <table class="table table-hover align-middle">
                                         <thead>
                                             <tr>
                                                 <th>Data</th>
@@ -152,9 +168,17 @@
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <tr>
-                                                <td colspan="3" class="text-center text-muted py-4">Nenhuma movimentação registrada.</td>
-                                            </tr>
+                                            {% for mov in ultimas_movimentacoes %}
+                                                <tr>
+                                                    <td>{{ mov.data|date:"d/m/Y" }}</td>
+                                                    <td>{{ mov.material.nome }}</td>
+                                                    <td>{{ mov.get_tipo_display }}</td>
+                                                </tr>
+                                            {% empty %}
+                                                <tr>
+                                                    <td colspan="3" class="text-center text-muted py-4">Nenhuma movimentação registrada.</td>
+                                                </tr>
+                                            {% endfor %}
                                         </tbody>
                                     </table>
                                 </div>

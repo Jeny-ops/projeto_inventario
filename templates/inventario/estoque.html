@@ -1,11 +1,10 @@
-```html
 {% load static %}
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Consulta de Estoque</title>
+    <title>Consulta de Estoque - Controle de Estoque</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
@@ -36,19 +35,18 @@
         <div class="row">
             <aside class="col-lg-2 p-0">
                 <div class="sidebar d-flex flex-column p-3">
-                    <h5 class="text-center mb-4">Menu</h5>
-                    <hr>
+                    <h5 class="text-center text-white mb-4">Menu</h5>
                     <ul class="nav nav-pills flex-column">
-                        <li class="mb-2"><a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a></li>
-                        <li class="mb-2"><a href="{% url 'estoque' %}" class="nav-link active">Consulta de Estoque</a></li>
-                        <li class="mb-2"><a href="{% url 'cadastro_material' %}" class="nav-link">Cadastro de Material</a></li>
-                        <li class="mb-2"><a href="{% url 'entrada_material' %}" class="nav-link">Entrada de Material</a></li>
-                        <li class="mb-2"><a href="{% url 'retirada_material' %}" class="nav-link">Retirada de Material</a></li>
-                        <li class="mb-2"><a href="{% url 'emprestimo' %}" class="nav-link">Empréstimos</a></li>
-                        <li class="mb-2"><a href="{% url 'devolucao' %}" class="nav-link">Devoluções</a></li>
-                        <li class="mb-2"><a href="{% url 'historico' %}" class="nav-link">Histórico de Movimentações</a></li>
-                        <li class="mb-2"><a href="{% url 'relatorios' %}" class="nav-link">Relatórios</a></li>
-                        <li class="mb-2"><a href="{% url 'usuarios' %}" class="nav-link">Gerenciamento de Usuários</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'estoque' %}" class="nav-link active">Consulta de Estoque</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'cadastro_material' %}" class="nav-link">Cadastro de Material</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'entrada_material' %}" class="nav-link">Entrada de Material</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'retirada_material' %}" class="nav-link">Retirada de Material</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'emprestimo' %}" class="nav-link">Empréstimos</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'devolucao' %}" class="nav-link">Devoluções</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'historico' %}" class="nav-link">Histórico de Movimentações</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'relatorios' %}" class="nav-link">Relatórios</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'usuarios' %}" class="nav-link">Gerenciamento de Usuários</a></li>
                     </ul>
                 </div>
             </aside>
@@ -58,6 +56,15 @@
                     <h2 class="fw-bold">Consulta de Estoque</h2>
                     <p class="dashboard-descricao">Consulte os materiais cadastrados e a disponibilidade no estoque.</p>
                 </div>
+
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+                        </div>
+                    {% endfor %}
+                {% endif %}
 
                 <div class="card border-0 shadow-sm rounded-4">
                     <div class="card-header bg-white fw-semibold">Pesquisar materiais</div>
@@ -146,4 +153,3 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-```

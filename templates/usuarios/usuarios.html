@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gerenciamento de Usuários</title>
+    <title>Gerenciamento de Usuários - Controle de Estoque</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
@@ -17,7 +17,9 @@
             </button>
             <div class="collapse navbar-collapse" id="menuTopo">
                 <ul class="navbar-nav ms-auto align-items-lg-center">
-                    <li class="nav-item"><span class="nav-link">{{ request.user.username }}</span></li>
+                    <li class="nav-item">
+                        <span class="nav-link">{{ request.user.username }}</span>
+                    </li>
                     <li class="nav-item">
                         <form method="post" action="{% url 'logout' %}">
                             {% csrf_token %}
@@ -32,20 +34,19 @@
     <div class="container-fluid">
         <div class="row">
             <aside class="col-lg-2 p-0">
-                <div class="sidebar d-flex flex-column p-3 text-white">
-                    <h5 class="text-center mb-4">Menu</h5>
-                    <hr>
+                <div class="sidebar d-flex flex-column p-3">
+                    <h5 class="text-center text-white mb-4">Menu</h5>
                     <ul class="nav nav-pills flex-column">
-                        <li class="mb-2"><a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a></li>
-                        <li class="mb-2"><a href="{% url 'estoque' %}" class="nav-link">Consulta de Estoque</a></li>
-                        <li class="mb-2"><a href="{% url 'cadastro_material' %}" class="nav-link">Cadastro de Material</a></li>
-                        <li class="mb-2"><a href="{% url 'entrada_material' %}" class="nav-link">Entrada de Material</a></li>
-                        <li class="mb-2"><a href="{% url 'retirada_material' %}" class="nav-link">Retirada de Material</a></li>
-                        <li class="mb-2"><a href="{% url 'emprestimo' %}" class="nav-link">Empréstimos</a></li>
-                        <li class="mb-2"><a href="{% url 'devolucao' %}" class="nav-link">Devoluções</a></li>
-                        <li class="mb-2"><a href="{% url 'historico' %}" class="nav-link">Histórico de Movimentações</a></li>
-                        <li class="mb-2"><a href="{% url 'relatorios' %}" class="nav-link">Relatórios</a></li>
-                        <li class="mb-2"><a href="{% url 'usuarios' %}" class="nav-link active">Gerenciamento de Usuários</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'dashboard' %}" class="nav-link">Dashboard</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'estoque' %}" class="nav-link">Consulta de Estoque</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'cadastro_material' %}" class="nav-link">Cadastro de Material</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'entrada_material' %}" class="nav-link">Entrada de Material</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'retirada_material' %}" class="nav-link">Retirada de Material</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'emprestimo' %}" class="nav-link">Empréstimos</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'devolucao' %}" class="nav-link">Devoluções</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'historico' %}" class="nav-link">Histórico de Movimentações</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'relatorios' %}" class="nav-link">Relatórios</a></li>
+                        <li class="nav-item mb-2"><a href="{% url 'usuarios' %}" class="nav-link active">Gerenciamento de Usuários</a></li>
                     </ul>
                 </div>
             </aside>
